@@ -1,0 +1,54 @@
+name: Build Eseguibili
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            artifact_name: NumanaBlu-Linux
+            artifact_path: dist/NumanaBlu.bin
+          - os: windows-latest
+            artifact_name: NumanaBlu-Windows
+            artifact_path: dist/NumanaBlu.exe
+          - os: macos-latest
+            artifact_name: NumanaBlu-macOS
+            artifact_path: dist/NumanaBlu-macOS.zip
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installa dipendenze
+        run: |
+          pip install -r requirements.txt
+          pip install pyinstaller
+
+      - name: Build Linux
+        if: runner.os == 'Linux'
+        run: pyinstaller --onefile --windowed --add-data "fonts:fonts" --name NumanaBlu.bin main.py
+
+      - name: Build Windows
+        if: runner.os == 'Windows'
+        run: pyinstaller --onefile --windowed --add-data "fonts;fonts" --name NumanaBlu main.py
+
+      - name: Build macOS
+        if: runner.os == 'macOS'
+        run: |
+          pyinstaller --onedir --windowed --add-data "fonts:fonts" --name NumanaBlu main.py
+          ditto -c -k --sequesterRsrc --keepParent dist/NumanaBlu.app dist/NumanaBlu-macOS.zip
+
+      - name: Carica artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: ${{ matrix.artifact_path }}

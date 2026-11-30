@@ -1,0 +1,4 @@
+from controller.gestore_utenti import GestoreUtenti
+from controller.gestore_struttura import GestoreStruttura
+from controller.gestore_ticket import GestoreTicket
+from controller.gestore_segnalazioni_modelli import GestoreSegnalazioniModelli

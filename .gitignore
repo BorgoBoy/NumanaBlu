@@ -1,0 +1,21 @@
+# Byte-compiled / cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ambienti virtuali
+venv/
+.venv/
+env/
+
+# Database locale di test (verrà generato in automatico da main.py)
+*.db
+
+# File IDE
+.vscode/
+.idea/
+
+# Build eseguibili (PyInstaller)
+build/
+dist/
+*.spec
